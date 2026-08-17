@@ -46,6 +46,7 @@ a:hover {
 .soft-navbar {
   background: rgba(255, 246, 250, 0.9);
   border-bottom: 1px solid rgba(234, 196, 214, 0.7);
+  -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
 }
 

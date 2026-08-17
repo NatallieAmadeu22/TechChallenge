@@ -9,8 +9,8 @@ using Microsoft.EntityFrameworkCore;
 using TechChallenge;
 
 namespace TechChallenge.Controllers
-{ 
-    [Authorize] // Proteger as controllers AlunosController usando o atributo [Authorize], configurando  autenticação/autorização.
+{
+    [Authorize(Roles = "Admin")]
     public class AlunosController : Controller
     {
         private readonly AppDbContext _context;
@@ -21,9 +21,18 @@ namespace TechChallenge.Controllers
         }
 
         // GET: Alunos
-        public async Task<IActionResult> Index()
-        {
-            return View(await _context.Alunos.ToListAsync());
+        public async Task<IActionResult> Index(string? searchString)
+        {  
+            var alunos = _context.Alunos.AsQueryable();
+
+            ViewData["CurrentFilter"] = searchString;
+
+            if (!string.IsNullOrEmpty(searchString))
+            {
+                alunos = alunos.Where(a => a.Nome.Contains(searchString));
+            }
+
+            return View(await alunos.ToListAsync());
         }
 
         // GET: Alunos/Details/5
@@ -82,7 +91,7 @@ namespace TechChallenge.Controllers
             }
             return View(aluno);
         }
-        
+
 
         // POST: Alunos/Edit/5
         // To protect from overposting attacks, enable the specific properties you want to bind to.
@@ -159,4 +168,4 @@ namespace TechChallenge.Controllers
             return _context.Alunos.Any(e => e.Id == id);
         }
     }
-}
+    }
