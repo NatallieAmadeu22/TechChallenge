@@ -2,13 +2,15 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using TechChallenge;
 
 namespace TechChallenge.Controllers
-{
+{ 
+    [Authorize] // Proteger as controllers AlunosController usando o atributo [Authorize], configurando  autenticação/autorização.
     public class AlunosController : Controller
     {
         private readonly AppDbContext _context;

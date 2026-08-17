@@ -14,17 +14,17 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 // Adicionar o serviço de Identidade da MicroSoft
 builder.Services.AddIdentity<IdentityUser, IdentityRole>(
-   options =>
-   {
-       options.Password.RequireDigit = false;
-       options.Password.RequiredLength = 4;
-       options.Password.RequireNonAlphanumeric = false;
-       options.Password.RequireUppercase = false;
+options =>
+{
+    options.Password.RequireDigit = false;
+    options.Password.RequiredLength = 4;
+    options.Password.RequireNonAlphanumeric = false;
+    options.Password.RequireUppercase = false;
 
-       options.User.RequireUniqueEmail = true;
-       options.SignIn.RequireConfirmedEmail = false;
-       options.SignIn.RequireConfirmedAccount = false;
-   } 
+    options.User.RequireUniqueEmail = true;
+    options.SignIn.RequireConfirmedEmail = false;
+    options.SignIn.RequireConfirmedAccount = false;
+} 
 ).AddEntityFrameworkStores<AppDbContext>()
 .AddDefaultTokenProviders();
 

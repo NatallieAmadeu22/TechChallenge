@@ -1,19 +1,41 @@
 ﻿@{
     ViewData["Title"] = "TechChallenge";
-    var teste = "Ola, bem vindo";
+    var teste = "Olá, seja bem-vindo(a)";
 }
 
-<div class="container text-center mt-5">
-    <h1 class="display-4 fw-bold">@teste</h1>
-    <p class="lead text-muted">Plataforma de Projetos e Inovação Estudantil</p>
+<div class="container py-5">
+    <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+            <p class="text-uppercase fw-semibold auth-muted mb-2" style="letter-spacing: .12em;">
+                Plataforma de Projetos e Inovação Estudantil
+            </p>
 
-    <hr class="my-4"/>
+            <h1 class="display-5 fw-bold page-title mb-3">@teste</h1>
+            <p class="lead page-intro mb-4">
+                Um espaço simples para organizar projetos, acompanhar equipes e evoluir sem complicação.
+            </p>
 
-    <p class="fs-5">O lugar onde suas ideias viram projetos reais</p>
+            <div class="hero-actions justify-content-start">
+                <a class="btn btn-pink btn-lg px-4" asp-controller="Account" asp-action="Register">Criar conta</a>
+                <a class="btn btn-pink-outline btn-lg px-4" asp-controller="Account" asp-action="Login">Entrar</a>
+            </div>
 
-    <ul class="list-unstyled mt-4 fs-5">
-        <li>✅ Crie equipes e projetos</li>
-        <li>✅ Participe de desafios</li>
-        <li>✅ Ganhe pontos e suba no ranking</li>
-    </ul>
+            <p class="mt-4 mb-0 auth-muted">
+                Se quiser, depois eu também deixo as outras telas no mesmo tom mais simples.
+            </p>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card notice-card">
+                <div class="card-body p-4 p-md-5">
+                    <h2 class="h5 fw-bold page-title mb-3">O que você encontra aqui</h2>
+                    <ul class="feature-list mb-0">
+                        <li>Cadastro de equipes, alunos, professores e projetos</li>
+                        <li>Visual organizado para navegar entre as áreas</li>
+                        <li>Base pronta para acompanhar atividades e resultados</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>

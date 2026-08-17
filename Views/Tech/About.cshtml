@@ -2,7 +2,14 @@
     ViewData["Title"] = "Sobre";
 }
 
-<div class="container mt-4">
-    <h1>@ViewData["Title"]</h1>
-    <p>@ViewData["Message"]</p>
+<div class="hero-shell mt-5">
+    <div class="hero-panel page-hero p-4 p-md-5">
+        <span class="badge rounded-pill soft-badge px-3 py-2 mb-3">Sobre a plataforma</span>
+        <h1 class="display-5 fw-bold page-title mb-3">@ViewData["Title"]</h1>
+        <div class="card section-card">
+            <div class="card-body">
+                <p class="lead mb-0">@ViewData["Message"]</p>
+            </div>
+        </div>
+    </div>
 </div>

@@ -7,22 +7,23 @@
 <div class="container mt-5">
     <div class="row justify-content-center">
         <div class="col-md-6">
-            <div class="card shadow">
-                <div class="card-header bg-primary text-white">
+            <div class="card auth-card">
+                <div class="card-header text-center py-4">
                     <h4 class="mb-0">
                         Criar Conta
                     </h4>
+                    <p class="mb-0">Preencha seus dados para começar.</p>
                 </div>
 
                 <div class="card-body">
-                    <form asp-action="Register" method="post">
+                    <form asp-action="Register" method="post" class="d-grid gap-3">
                         <div asp-validation-summary="ModelOnly"
                             class="text-danger">
                         </div>
 
                         <div class="mb-3">
                             <label asp-for="Nome" 
-                                class="form-label">
+                                class="form-label auth-field-label">
                             </label>
 
                             <input asp-for="Nome"
@@ -35,7 +36,7 @@
 
                         <div class="mb-3">
                             <label asp-for="Email"
-                                class="form-label">
+                                class="form-label auth-field-label">
                             </label>
 
                             <input asp-for="Email"
@@ -48,7 +49,7 @@
 
                         <div class="mb-3">
                             <label asp-for="Senha"
-                                class="form-label">
+                                class="form-label auth-field-label">
                             </label>
                             <input asp-for="Senha"
                                 type="password"
@@ -61,7 +62,7 @@
 
                         <div class="mb-3">
                             <label asp-for="ConfirmarSenha"
-                                class="form-label">
+                                class="form-label auth-field-label">
                             </label>
                             <input asp-for="ConfirmarSenha"
                                 type="password"
@@ -74,7 +75,7 @@
 
                         <div class="mb-3">
                             <label asp-for="Role"
-                                class="form-label">
+                                class="form-label auth-field-label">
                             </label>
                             <select asp-for="Role"
                                     class="form-select">
@@ -95,15 +96,16 @@
                         </div>
 
                         <button type="submit"
-                                class="btn btn-primary w-100">
+                                class="btn btn-pink btn-lg w-100">
                             Cadastrar
                         </button>
                     </form>
                 </div>
 
-                <div class="card-footer text-center">
+                <div class="card-footer text-center bg-transparent border-0 pb-4">
                     Já possui conta?
-                    <a asp-controller="Account"
+                    <a class="fw-semibold"
+                        asp-controller="Account"
                         asp-action="Login">
                         Entrar
                     </a>
